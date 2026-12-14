@@ -1,0 +1,64 @@
+/* Load Tailwind CSS v4 */
+@import "tailwindcss";
+
+/* Define Chatly's typography variables */
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+}
+
+/* Base theme colors: Cream/Ivory (#F2EDE5) canvas with Dark Charcoal (#292827) text */
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #F2EDE5;
+    color: #292827;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Custom subtle warm scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(130, 123, 115, 0.3);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(130, 123, 115, 0.5);
+}
+
+/* Subtle pulsing animation used by the three dots in TypingIndicator */
+@keyframes typingPulse {
+  0%, 80%, 100% {
+    transform: scale(0.75);
+    opacity: 0.45;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.typing-dot {
+  animation: typingPulse 1.2s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: 0.18s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0.36s;
+}
